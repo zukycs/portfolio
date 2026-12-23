@@ -87,6 +87,21 @@ header {
   border-bottom: 1px solid var(--line);
 }
 
+.who {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.photo {
+  width: 88px;
+  height: 88px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+
 h1 {
   color: var(--strong);
   font-size: 3rem;
@@ -315,6 +330,11 @@ h3 img {
 
   section > h2 {
     margin-bottom: 1.1rem;
+  }
+
+  .photo {
+    width: 72px;
+    height: 72px;
   }
 }
 
