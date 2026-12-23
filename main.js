@@ -1,8 +1,8 @@
 (function () {
   var STR = {
     es: {
-      title: "isma · @ismajrz",
-      title404: "404 · isma",
+      title: "zuky · @ismajrz",
+      title404: "404 · zuky",
       description: "isma (@ismajrz). apps, bots y webs.",
       skip: "saltar al contenido",
       langLabel: "idioma",
@@ -31,8 +31,8 @@
       backHome: "volver al inicio"
     },
     en: {
-      title: "isma · @ismajrz",
-      title404: "404 · isma",
+      title: "zuky · @ismajrz",
+      title404: "404 · zuky",
       description: "isma (@ismajrz). apps, bots and websites.",
       skip: "skip to content",
       langLabel: "language",
