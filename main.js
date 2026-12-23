@@ -1,9 +1,9 @@
 (function () {
   var STR = {
     es: {
-      title: "zuky · @ismajrz",
+      title: "zuky · @zukycs",
       title404: "404 · zuky",
-      description: "isma (@ismajrz). apps, bots y webs.",
+      description: "isma (@zukycs). apps, bots y webs.",
       skip: "saltar al contenido",
       langLabel: "idioma",
       bio: "hago apps, bots y webs. me interesan la ia en local y la automatización.",
@@ -31,9 +31,9 @@
       backHome: "volver al inicio"
     },
     en: {
-      title: "zuky · @ismajrz",
+      title: "zuky · @zukycs",
       title404: "404 · zuky",
-      description: "isma (@ismajrz). apps, bots and websites.",
+      description: "isma (@zukycs). apps, bots and websites.",
       skip: "skip to content",
       langLabel: "language",
       bio: "i build apps, bots and websites. i'm into local ai and automation.",
