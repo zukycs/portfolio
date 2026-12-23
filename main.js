@@ -12,13 +12,13 @@
       work2t: "Apps para macOS e iOS",
       work2d: "Desarrollo con Xcode.",
       work3t: "Webs para pequeños negocios",
-      work3d: "Páginas sencillas y directas.",
+      work3d: "Páginas claras y directas.",
       projectsTitle: "Proyectos",
       projExtT: "Extensiones de navegador",
-      projExt: "Extensiones propias para tener modo oscuro, ocultar anuncios y limpiar YouTube y Twitch.",
+      projExt: "Extensiones ligeras hechas por mí.",
       projBotT: "Bot de ofertas",
       projBot: "Bot en Python que filtra ofertas de tecnología, viajes y videojuegos y las envía por Discord.",
-      projZuky: "Panel personal para apuntar gastos (ocio, comida, transporte) y trabajos de clase con sus fechas de entrega. Ya no lo uso.",
+      projZuky: "Panel personal para apuntar gastos (ocio, comida, transporte) y trabajos de clase con sus fechas de entrega.",
       projFantasy: "Web instalable en el móvil para llevar las multas de una liga fantasy entre amigos.",
       projVideoT: "Agente productor de vídeo",
       projVideo: "Pipeline en Python que idea, guioniza, pone voz y renderiza vídeos para varios canales de YouTube automatizados.",
@@ -30,6 +30,8 @@
       contactTitle: "Contacto",
       ctaPurpose: "Para colaboraciones, trabajo o propuestas",
       ctaButton: "Escríbeme",
+      copyMail: "Copiar correo",
+      copied: "Correo copiado",
       missing: "Esta página no existe.",
       backHome: "Volver al inicio"
     },
@@ -45,13 +47,13 @@
       work2t: "Apps for macOS and iOS",
       work2d: "Development with Xcode.",
       work3t: "Websites for small businesses",
-      work3d: "Simple, straightforward pages.",
+      work3d: "Clear, straightforward pages.",
       projectsTitle: "Projects",
       projExtT: "Browser extensions",
-      projExt: "My own extensions for dark mode, hiding ads and cleaning up YouTube and Twitch.",
+      projExt: "Lightweight extensions I made myself.",
       projBotT: "Deals bot",
       projBot: "A Python bot that filters tech, travel and video game deals and sends them through Discord.",
-      projZuky: "Personal dashboard for tracking spending (leisure, food, transport) and class assignments with their due dates. No longer in use.",
+      projZuky: "Personal dashboard for tracking spending (leisure, food, transport) and class assignments with their due dates.",
       projFantasy: "Installable web app to keep track of the fines in a fantasy league among friends.",
       projVideoT: "Video producer agent",
       projVideo: "Python pipeline that comes up with ideas, writes scripts, adds voiceover and renders videos for several automated YouTube channels.",
@@ -63,6 +65,8 @@
       contactTitle: "Contact",
       ctaPurpose: "For collaborations, work or proposals",
       ctaButton: "Write me",
+      copyMail: "Copy email",
+      copied: "Email copied",
       missing: "This page doesn't exist.",
       backHome: "Back home"
     }
@@ -114,6 +118,39 @@
   document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       apply(btn.getAttribute("data-set-lang"));
+    });
+  });
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      var ok = document.execCommand("copy");
+      area.remove();
+      if (ok) resolve();
+      else reject();
+    });
+  }
+
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    var label = btn.querySelector("[data-i18n]");
+    var timer;
+    btn.addEventListener("click", function () {
+      copyText(btn.getAttribute("data-copy")).then(function () {
+        label.textContent = STR[stored()].copied;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          label.textContent = STR[stored()].copyMail;
+        }, 2000);
+      }, function () {});
     });
   });
 

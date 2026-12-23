@@ -271,6 +271,13 @@ h3 img {
   font-size: 0.78rem;
 }
 
+.copy {
+  justify-self: start;
+  margin-top: 0.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
